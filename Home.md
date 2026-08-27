@@ -1,1 +1,76 @@
-Welcome to the databentodotnet wiki!
+# databentodotnet
+
+A .NET client for [Databento](https://databento.com) market data — real-time streaming and
+historical data, with a zero-copy DBN codec at its core.
+
+**This wiki is the how-to and the why.** The reference material — API shape, design decisions,
+the Rust→.NET mapping — lives in the repository, versioned with the code it describes. This wiki
+holds the things that are true across versions: guides, explanations, troubleshooting, and the
+release narrative. See the [Wiki Style Guide](Wiki-Style-Guide) for where the line falls and why.
+
+> **Status: pre-1.0, not yet published to NuGet.** Version `0.1.0-alpha`, no tagged releases.
+> Milestones 0–2 are complete (foundation, DBN codec, live streaming); M3, the historical client,
+> is in progress. [Release Notes](Release-Notes) tracks what has landed.
+
+---
+
+## Start here
+
+| Page | For |
+|---|---|
+| [Getting Started](Getting-Started) | Building the library, supplying an API key, and a first program that prints trades |
+| [Live Streaming](Live-Streaming) | The full live-gateway session: connect, authenticate, subscribe, start, read |
+| [Decoding DBN Files](Decoding-DBN-Files) | Reading `.dbn`, `.dbn.zst`, and `.dbn.frag` from disk or any stream |
+
+## Guides
+
+| Page | For |
+|---|---|
+| [Timestamps and Prices](Timestamps-and-Prices) | Nanoseconds, NodaTime, fixed-point prices, and the three sentinels that will bite you |
+| [Symbol Resolution](Symbol-Resolution) | Turning an `instrument_id` back into a symbol, and why the timestamp you key on matters |
+| [Zero-Copy and Allocation](Zero-Copy-and-Allocation) | What `RecordRef` guarantees, what the compiler enforces, and when to reach for `OwnedRecord` |
+
+## Reference and help
+
+| Page | For |
+|---|---|
+| [Troubleshooting](Troubleshooting) | Error messages and compiler diagnostics, with what each one actually means |
+| [FAQ](FAQ) | Short answers to the questions that come up repeatedly |
+| [Release Notes](Release-Notes) | Versioning policy, what shipped in each milestone, and where releases live |
+| [Wiki Style Guide](Wiki-Style-Guide) | How this wiki is organised, and the conventions for adding to it |
+
+---
+
+## In the repository, not here
+
+These are versioned alongside the code, reviewed in the pull request that changes the behaviour
+they describe, and are deliberately **not** duplicated in this wiki:
+
+| File | Contents |
+|---|---|
+| [`README.md`](https://github.com/jerbersoft/databentodotnet/blob/master/README.md) | What the project is, a 20-line example, target frameworks, how to build |
+| [`ROADMAP.md`](https://github.com/jerbersoft/databentodotnet/blob/master/ROADMAP.md) | Milestones M0–M5, architecture, and every design decision with its reasoning |
+| [`PORTING.md`](https://github.com/jerbersoft/databentodotnet/blob/master/PORTING.md) | The `databento-rs` → .NET mapping: what ports structurally, what does not, and why |
+| [`CLAUDE.md`](https://github.com/jerbersoft/databentodotnet/blob/master/CLAUDE.md) | Repository conventions — the issue-first workflow, labels, the NodaTime rule, testing policy |
+| XML doc comments | The API reference. Every public member carries one; your IDE is the reference browser |
+
+**There is no separate API reference page in this wiki, on purpose.** A signature written here
+would be a copy that no compiler checks and no pull request updates, and it would be wrong within
+a milestone. The doc comments are the reference.
+
+## Why this project exists
+
+Databento maintains official clients for Python, C++, and Rust — but not .NET. This fills that
+gap. The wire format is ported from the normative [`databento/dbn`](https://github.com/databento/dbn)
+Rust implementation (0.68.0), and struct layouts are pinned against the `static_assert`s in
+[`databento-cpp`](https://github.com/databento/databento-cpp) by a conformance test that runs on
+every build.
+
+## Getting help
+
+- **A bug, or a missing capability** — [open an issue](https://github.com/jerbersoft/databentodotnet/issues/new/choose).
+  The forms ask for a BLUF: one or two sentences at the top saying what is wrong and what should
+  happen instead.
+- **A question about Databento itself** — datasets, entitlements, billing, or the wire protocol —
+  belongs with [Databento support](https://databento.com/docs), not here. This is a third-party
+  client and has no special standing with the vendor.
