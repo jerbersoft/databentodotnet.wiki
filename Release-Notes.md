@@ -1,16 +1,16 @@
 # Release Notes
 
-**Nothing has been released yet.** The version is `0.1.0-alpha`, there are no git tags, no GitHub
-Releases, and nothing on NuGet. This page holds the versioning policy, where releases will live
-once they exist, and what has landed on `master` so far.
+**`0.1.0-alpha` is published.** Four packages on NuGet, the tag `v0.1.0-alpha.1`, and a
+pre-release GitHub Release against it. This page holds the versioning policy, where releases live,
+and the narrative for each one.
 
-Last updated against `master`, 2026-08-27.
+Last updated against `master`, 2026-08-30.
 
 ---
 
 ## Where releases will live
 
-When there is a first release, these are the canonical sources, in this order:
+These are the canonical sources, in this order:
 
 1. **[GitHub Releases](https://github.com/jerbersoft/databentodotnet/releases)** — the release of
    record. Generated from a tag, listing the issues closed since the previous one.
@@ -46,9 +46,77 @@ different versions is not a configuration anyone tests.
 
 ---
 
-## Unreleased
+## 0.1.0-alpha — 29 August 2026
 
-Everything below is on `master` and available by project reference. Nothing has been tagged.
+*[Release](https://github.com/jerbersoft/databentodotnet/releases/tag/v0.1.0-alpha.1) ·
+tag `v0.1.0-alpha.1` · commit `700145c`*
+
+The first published version: `DatabentoDotNet.Dbn`, `.Live`, `.Historical` and `.Reference`, all
+four at `0.1.0-alpha`. It contains milestones 0 through 4 — the codec, live streaming, the
+historical client and reference data.
+
+**Alpha means the surface can still change.** Pin the exact version. The public API is locked by an
+analyzer ([#63]) so that any change to it is a diff somebody reads, but locked is not the same as
+frozen: the lock reports changes, it does not forbid them. 1.0 is where that promise hardens.
+
+**What was verified after publishing rather than assumed** ([#71]): all four install from a clean
+feed into a fresh project and compile against their public API; the symbol packages are on the
+symbol server and the PDBs download; SourceLink resolves to the commit; the XML documentation ships
+inside each package; and no analyzer or build-only package leaks into a consumer's dependency graph.
+One finding — `Microsoft.Extensions.DependencyInjection.Abstractions` reaches consumers of
+`.Historical` and `.Reference`, because `Microsoft.Extensions.Logging.Abstractions` declares it and
+on `net10.0` it is that package's only dependency. Not removable without withdrawing the public
+`LoggerFactory`.
+
+> **Known gap, tracked as [#72]:** the packages assert `Apache-2.0` and the repository has no
+> `LICENSE` file, so the README's licence badges link to a 404 and GitHub reports no licence at all.
+> Being fixed before 1.0.
+
+### Milestone 4 — Reference data ✅
+
+*15 of 16 issues closed, [milestone](https://github.com/jerbersoft/databentodotnet/milestone/5)*
+
+Security master, corporate actions, and adjustment factors, over streaming zstd-JSONL.
+
+- **`ReferenceClient`** with the three sub-clients, sharing `HistoricalClient` as its transport
+  ([#48])
+- **`security_master.get_range` and `get_last`** ([#54]), **`corporate_actions.get_range`**
+  ([#55]) and **`list_events` / `list_enums`** ([#56]), **`adjustment_factors.get_range`** ([#53])
+- **An optional end to the range**, which `DateTimeRange` could not express and so did not ([#49])
+- **Nineteen enums** — twelve closed with fixed wire codes ([#50]), and seven open ones that must
+  carry a code they do not recognise rather than reject it ([#51])
+- **The 730-member code tables are generated**, from the vendored `list_enums` output, by a script
+  in the repository rather than by hand ([#58], [#59])
+- **Streaming zstd-JSONL**, and the client-side sort a stream genuinely cannot do ([#52])
+
+Still open: [#57], the opt-in tests against the real reference API — `blocked` on a reference-data
+subscription, which this account does not hold.
+
+### Milestone 3 — Historical ✅
+
+*18 issues, [milestone](https://github.com/jerbersoft/databentodotnet/milestone/4?closed=1)*
+
+The full historical HTTPS client: metadata, symbology, timeseries and batch.
+
+- **`HistoricalClient`** with Basic auth, URL construction, and structured error and warning
+  handling ([#35])
+- **`metadata.*`** — all ten discovery and billing endpoints, including `get_cost`, which prices
+  the exact request you are about to send ([#36])
+- **`symbology.resolve`** ([#37]), **`timeseries.get_range` and `get_range_to_file`** ([#38]), and
+  **`batch.*`** with job submission, listing, and resumable parallel download ([#39])
+- **`DateRange` and `DateTimeRange`** in NodaTime, with their two distinct wire renderings ([#33])
+- **`MockHistoricalGateway`** ([#34]), and opt-in tests against the real API with a second gate on
+  the billable ones ([#40], [#44])
+- **A real bug the mock could never have found** ([#45]): `get_dataset_condition` reads `end_date`
+  as *inclusive* while `DateRange` models it as exclusive. The mock had agreed with the client
+  about it for as long as both existed, because the same reading of the documentation produced
+  both. Fixing it taught the lesson twice — the obvious shared fix would have broken
+  `list_datasets`, which turned out to be genuinely half-open, so the endpoint being changed was
+  probed rather than the one next to it ([#46]).
+
+**[#32] moved public types between assemblies.** Code that referenced `DatabentoDotNet.Live`'s
+`Symbols` or `ApiKey` needs `DatabentoDotNet.Dbn` instead. The namespace is unchanged, so for most
+callers this is a project reference, not a source change.
 
 ### Milestone 2 — Live streaming ✅
 
@@ -101,30 +169,56 @@ from `databento/dbn` 0.68.0) decodes, and yields the record counts upstream repo
 
 *1 issue* — solution layout, CI across Linux, macOS, and Windows, and packaging ([#1]).
 
-### Milestone 3 — Historical 🚧
+---
 
-*7 of 14 issues closed, [milestone](https://github.com/jerbersoft/databentodotnet/milestone/4)*
+## In progress — Milestone 5, polish and 1.0
 
-Landed: the `DatabentoDotNet.Historical` project skeleton, `DateRange` and `DateTimeRange` in
-NodaTime with their two wire renderings ([#33]), the mock historical gateway ([#34]), and the move
-of `Symbols`, `ApiKey`, and `UserAgent` out of `.Live` into `.Dbn` where both clients can reach
-them ([#32]).
+*8 of 13 issues closed, [milestone](https://github.com/jerbersoft/databentodotnet/milestone/6)*
 
-Still open: the client itself with Basic auth and error handling ([#35]), `metadata.*` ([#36]),
-`symbology.resolve` ([#37]), `timeseries.get_range` ([#38]), and `batch.*` ([#39]).
+Landed: the public API lock ([#63]), Native AOT verified by publishing and *running* a native binary
+rather than by the analyzers alone ([#64]), four runnable samples ([#66]), and the verification of
+the published packages ([#71]).
 
-**[#32] moved public types between assemblies.** Code that referenced `DatabentoDotNet.Live`'s
-`Symbols` or `ApiKey` needs `DatabentoDotNet.Dbn` instead. The namespace is unchanged, so for most
-callers this is a project reference, not a source change.
+A documentation site was built ([#67]), cut to the API reference ([#69]) and retired ([#70]) inside
+a single evening. Settled: **this wiki is the documentation, and the API reference is the XML doc
+comments `dotnet pack` ships inside each package** — where they reach IntelliSense at the call site,
+with nothing to host and nothing that can drift.
 
-### Milestone 4 — Reference data ⏳
+Still open:
 
-Not started. Security master and corporate actions. A 1.0 blocker.
+- [#65] — the live end-to-end latency benchmark. The harness is merged and tested against the mock
+  gateway; the measurement itself needs an open market and has not been run.
+- [#72] — the missing `LICENSE` file.
+- [#73] — this page.
+- [#68] — NuGet publish and `0.x` → `1.0.0`, last because it is the step that cannot be taken back.
 
-### Milestone 5 — Polish and 1.0 ⏳
-
-Not started, two issues open.
-
+[#40]: https://github.com/jerbersoft/databentodotnet/issues/40
+[#44]: https://github.com/jerbersoft/databentodotnet/issues/44
+[#45]: https://github.com/jerbersoft/databentodotnet/issues/45
+[#46]: https://github.com/jerbersoft/databentodotnet/issues/46
+[#48]: https://github.com/jerbersoft/databentodotnet/issues/48
+[#49]: https://github.com/jerbersoft/databentodotnet/issues/49
+[#50]: https://github.com/jerbersoft/databentodotnet/issues/50
+[#51]: https://github.com/jerbersoft/databentodotnet/issues/51
+[#52]: https://github.com/jerbersoft/databentodotnet/issues/52
+[#53]: https://github.com/jerbersoft/databentodotnet/issues/53
+[#54]: https://github.com/jerbersoft/databentodotnet/issues/54
+[#55]: https://github.com/jerbersoft/databentodotnet/issues/55
+[#56]: https://github.com/jerbersoft/databentodotnet/issues/56
+[#57]: https://github.com/jerbersoft/databentodotnet/issues/57
+[#58]: https://github.com/jerbersoft/databentodotnet/issues/58
+[#59]: https://github.com/jerbersoft/databentodotnet/issues/59
+[#63]: https://github.com/jerbersoft/databentodotnet/issues/63
+[#64]: https://github.com/jerbersoft/databentodotnet/issues/64
+[#65]: https://github.com/jerbersoft/databentodotnet/issues/65
+[#66]: https://github.com/jerbersoft/databentodotnet/issues/66
+[#67]: https://github.com/jerbersoft/databentodotnet/issues/67
+[#68]: https://github.com/jerbersoft/databentodotnet/issues/68
+[#69]: https://github.com/jerbersoft/databentodotnet/issues/69
+[#70]: https://github.com/jerbersoft/databentodotnet/issues/70
+[#71]: https://github.com/jerbersoft/databentodotnet/issues/71
+[#72]: https://github.com/jerbersoft/databentodotnet/issues/72
+[#73]: https://github.com/jerbersoft/databentodotnet/issues/73
 [#1]: https://github.com/jerbersoft/databentodotnet/issues/1
 [#2]: https://github.com/jerbersoft/databentodotnet/issues/2
 [#3]: https://github.com/jerbersoft/databentodotnet/issues/3
@@ -168,14 +262,24 @@ For whoever cuts the first one. Not automated yet.
    has something to be a regression *from*.
 5. `dotnet pack -c Release`, and the resulting `.nupkg` inspected — it should carry the `.snupkg`
    symbol package and SourceLink metadata.
-6. Tag `v0.x.y`, push the tag, and write the GitHub Release against it.
-7. Update this page with the narrative and any upgrade notes.
+6. Tag `v0.x.y`, push the tag, and write the GitHub Release against it. Publishing a release runs
+   `publish.yml`.
+7. **Confirm the run actually published.** Two things learned cutting `0.1.0-alpha`:
+   `dotnet nuget push "nupkg/*.nupkg"` sends the adjacent `.snupkg` on its own, so symbols need no
+   separate step — but `--skip-duplicate` means a re-run where every package already exists reports
+   **success having pushed nothing**, symbols included, because a skipped primary push skips its
+   symbol package too. A green tick is not evidence a version reached the feed. Read the log.
+8. Install each package into a throwaway project from a clean feed and compile against it, with
+   `NUGET_PACKAGES` pointed at an empty directory so nothing resolves from the local build. [#71]
+   has the method.
+9. Update this page with the narrative and any upgrade notes.
 
-> **Also recommended, also needing issues first:** the repository declares
-> `PackageLicenseExpression=Apache-2.0` but has **no `LICENSE` file**. A package asserting a
-> licence the repository does not contain should be fixed before anything is published. A
-> `CONTRIBUTING.md` and a `SECURITY.md` are the other two files GitHub surfaces in its own UI and
-> that this repository does not yet have.
+> **This recommendation was not acted on, and `0.1.0-alpha` shipped anyway.** The repository
+> declares `PackageLicenseExpression=Apache-2.0` and has **no `LICENSE` file**, so the README's
+> licence badges link to a 404 and GitHub's API reports `"license": null`. It now has an issue —
+> [#72] — which is the difference: a recommendation with nothing tracking it does not stop a
+> release. A `CONTRIBUTING.md` and a `SECURITY.md` are the other two files GitHub surfaces in its
+> own UI and that this repository still does not have.
 
 ## See also
 

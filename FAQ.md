@@ -21,13 +21,21 @@ Framework.
 
 ### Is it on NuGet?
 
-Not yet. Version is `0.1.0-alpha` with no tagged releases. Reference the projects directly for
-now — see [Getting Started](Getting-Started). [Release Notes](Release-Notes) tracks progress.
+Yes, at `0.1.0-alpha` — all four packages, tagged `v0.1.0-alpha.1`.
+
+```sh
+dotnet add package DatabentoDotNet.Dbn
+```
+
+Alpha, so pin the exact version: the API can still change before 1.0. See
+[Getting Started](Getting-Started) to install, and [Release Notes](Release-Notes) for what is in it.
 
 ### What works today?
 
-The DBN codec and the live streaming client are complete (milestones 0–2). The historical client
-is in progress; reference data has not started. See [Release Notes](Release-Notes).
+All four clients. The DBN codec, live streaming, the historical client and reference data are
+complete — milestones 0 through 4 — and published. What remains before 1.0 is polish: the live
+latency measurement, packaging metadata, and the release itself. See
+[Release Notes](Release-Notes).
 
 ### Can I use it in production?
 

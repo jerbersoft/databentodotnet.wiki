@@ -1,8 +1,7 @@
 # Getting Started
 
-**Build the library from source, give it an API key, and read your first records.** There is no
-NuGet package yet, so this starts with a project reference. Ten minutes, and the last section
-prints live trades.
+**Install the packages, give them an API key, and read your first records.** Ten minutes, and the
+last section prints live trades.
 
 ---
 
@@ -22,7 +21,31 @@ dotnet --version      # 10.0.x or newer
 
 ## Adding the library to a project
 
-Until the first NuGet release, reference the projects directly:
+```sh
+dotnet add package DatabentoDotNet.Live
+```
+
+`DatabentoDotNet.Live` depends on `DatabentoDotNet.Dbn`, so that one line is enough if you only
+stream — the codec comes with it. Add `DatabentoDotNet.Dbn` explicitly only if you never stream and
+just read files. `DatabentoDotNet.Historical` and `DatabentoDotNet.Reference` are the other two.
+
+**Pin the exact version.** `0.1.0-alpha` is pre-1.0 and the public API can still change:
+
+```xml
+<PackageReference Include="DatabentoDotNet.Live" Version="[0.1.0-alpha]" />
+```
+
+Two runtime dependencies come with the codec, and both are deliberate:
+[`ZstdSharp.Port`](https://www.nuget.org/packages/ZstdSharp.Port) for DBN's Zstandard transport
+compression, and [`NodaTime`](https://nodatime.org) for all date and time handling — a BCL
+`DateTime` tick is 100 ns and cannot represent a DBN timestamp at all. `ZstdSharp.Port` is pure
+managed — no P/Invoke, no native asset, no per-RID build — so neither dependency stops you
+publishing trimmed or Native AOT. The two HTTP clients add
+`Microsoft.Extensions.Logging.Abstractions` for their optional `LoggerFactory`.
+
+### Building from source instead
+
+Only needed if you want to change the library or run its test suite:
 
 ```sh
 git clone https://github.com/jerbersoft/databentodotnet.git
@@ -30,18 +53,9 @@ git clone https://github.com/jerbersoft/databentodotnet.git
 
 ```xml
 <ItemGroup>
-  <ProjectReference Include="../databentodotnet/src/DatabentoDotNet.Dbn/DatabentoDotNet.Dbn.csproj" />
   <ProjectReference Include="../databentodotnet/src/DatabentoDotNet.Live/DatabentoDotNet.Live.csproj" />
 </ItemGroup>
 ```
-
-`DatabentoDotNet.Live` already references `DatabentoDotNet.Dbn`, so the second line alone is
-enough if you only stream. Take both when you also read files.
-
-The only runtime dependency either package pulls in is
-[`ZstdSharp.Port`](https://www.nuget.org/packages/ZstdSharp.Port), for DBN's Zstandard transport
-compression. It is pure managed — no P/Invoke, no native asset, no per-RID build — so the
-dependency does not stop you publishing trimmed or Native AOT.
 
 ### Three namespaces, and one that surprises people
 
@@ -53,7 +67,7 @@ using DatabentoDotNet.Live;     // LiveClient, Subscription, LiveGateway
 
 `ApiKey` and `Symbols` are in the **root** `DatabentoDotNet` namespace rather than under `.Dbn`,
 because they are common to the live and historical clients both. They ship in the
-`DatabentoDotNet.Dbn` package, so the project reference is the same — only the `using` differs.
+`DatabentoDotNet.Dbn` package, so the package reference is the same — only the `using` differs.
 
 Build and run the test suite to confirm the clone is sound:
 

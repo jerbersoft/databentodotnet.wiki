@@ -8,9 +8,10 @@ the Rust→.NET mapping — lives in the repository, versioned with the code it 
 holds the things that are true across versions: guides, explanations, troubleshooting, and the
 release narrative. See the [Wiki Style Guide](Wiki-Style-Guide) for where the line falls and why.
 
-> **Status: pre-1.0, not yet published to NuGet.** Version `0.1.0-alpha`, no tagged releases.
-> Milestones 0–4 are complete — foundation, DBN codec, live streaming, the historical client, and
-> reference data. M5, polish and the 1.0 release, is in progress.
+> **Status: pre-1.0, published to NuGet at `0.1.0-alpha`.** All four packages, tagged
+> `v0.1.0-alpha.1`. Milestones 0–4 are complete — foundation, DBN codec, live streaming, the
+> historical client, and reference data. M5, polish and the 1.0 release, is in progress.
+> The API can still change; pin the exact version.
 > [Release Notes](Release-Notes) tracks what has landed.
 
 ---
