@@ -173,11 +173,11 @@ from `databento/dbn` 0.68.0) decodes, and yields the record counts upstream repo
 
 ## In progress — Milestone 5, polish and 1.0
 
-*8 of 13 issues closed, [milestone](https://github.com/jerbersoft/databentodotnet/milestone/6)*
+*9 of 13 issues closed, [milestone](https://github.com/jerbersoft/databentodotnet/milestone/6)*
 
 Landed: the public API lock ([#63]), Native AOT verified by publishing and *running* a native binary
-rather than by the analyzers alone ([#64]), four runnable samples ([#66]), and the verification of
-the published packages ([#71]).
+rather than by the analyzers alone ([#64]), four runnable samples ([#66]), the verification of the
+published packages ([#71]), and this page ([#73]).
 
 A documentation site was built ([#67]), cut to the API reference ([#69]) and retired ([#70]) inside
 a single evening. Settled: **this wiki is the documentation, and the API reference is the XML doc
@@ -189,7 +189,6 @@ Still open:
 - [#65] — the live end-to-end latency benchmark. The harness is merged and tested against the mock
   gateway; the measurement itself needs an open market and has not been run.
 - [#72] — the missing `LICENSE` file.
-- [#73] — this page.
 - [#68] — NuGet publish and `0.x` → `1.0.0`, last because it is the step that cannot be taken back.
 
 [#40]: https://github.com/jerbersoft/databentodotnet/issues/40
