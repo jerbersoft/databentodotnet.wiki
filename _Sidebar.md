@@ -21,7 +21,6 @@
 - [Wiki Style Guide](Wiki-Style-Guide)
 
 **In the repo**
-- [API reference](https://jerbersoft.github.io/databentodotnet/)
 - [README](https://github.com/jerbersoft/databentodotnet/blob/master/README.md)
 - [ROADMAP](https://github.com/jerbersoft/databentodotnet/blob/master/ROADMAP.md)
 - [PORTING](https://github.com/jerbersoft/databentodotnet/blob/master/PORTING.md)
