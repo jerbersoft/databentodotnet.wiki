@@ -3,6 +3,8 @@
 **Start here**
 - [Getting Started](Getting-Started)
 - [Live Streaming](Live-Streaming)
+- [Historical Data](Historical-Data)
+- [Reference Data](Reference-Data)
 - [Decoding DBN Files](Decoding-DBN-Files)
 
 **Guides**
@@ -19,6 +21,7 @@
 - [Wiki Style Guide](Wiki-Style-Guide)
 
 **In the repo**
+- [API reference](https://jerbersoft.github.io/databentodotnet/)
 - [README](https://github.com/jerbersoft/databentodotnet/blob/master/README.md)
 - [ROADMAP](https://github.com/jerbersoft/databentodotnet/blob/master/ROADMAP.md)
 - [PORTING](https://github.com/jerbersoft/databentodotnet/blob/master/PORTING.md)
