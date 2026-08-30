@@ -273,12 +273,15 @@ For whoever cuts the first one. Not automated yet.
    has the method.
 9. Update this page with the narrative and any upgrade notes.
 
-> **This recommendation was not acted on, and `0.1.0-alpha` shipped anyway.** The repository
-> declares `PackageLicenseExpression=Apache-2.0` and has **no `LICENSE` file**, so the README's
-> licence badges link to a 404 and GitHub's API reports `"license": null`. It now has an issue —
-> [#72] — which is the difference: a recommendation with nothing tracking it does not stop a
-> release. A `CONTRIBUTING.md` and a `SECURITY.md` are the other two files GitHub surfaces in its
-> own UI and that this repository still does not have.
+> **The licence half of this is fixed; the lesson it taught is not.** This page recommended a
+> `LICENSE` file before anything was published, `0.1.0-alpha` shipped without one anyway, and four
+> packages spent their first days asserting Apache-2.0 against a repository whose licence badges
+> linked to a 404 and whose GitHub API entry read `"license": null`. What changed it was [#72] —
+> an issue. That is the whole difference: a recommendation with nothing tracking it does not stop a
+> release, which is why the checklist above is a checklist and not a paragraph.
+>
+> **Still recommended, still needing issues first:** `CONTRIBUTING.md` and `SECURITY.md` are the
+> other two files GitHub surfaces in its own UI, and this repository has neither.
 
 ## See also
 
