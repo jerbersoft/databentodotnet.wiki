@@ -297,6 +297,8 @@ Still open:
 
 [#40]: https://github.com/jerbersoft/databentodotnet/issues/40
 [#74]: https://github.com/jerbersoft/databentodotnet/issues/74
+[#75]: https://github.com/jerbersoft/databentodotnet/issues/75
+[#76]: https://github.com/jerbersoft/databentodotnet/issues/76
 [#44]: https://github.com/jerbersoft/databentodotnet/issues/44
 [#45]: https://github.com/jerbersoft/databentodotnet/issues/45
 [#46]: https://github.com/jerbersoft/databentodotnet/issues/46
@@ -394,8 +396,15 @@ For whoever cuts the first one. Not automated yet.
 > an issue. That is the whole difference: a recommendation with nothing tracking it does not stop a
 > release, which is why the checklist above is a checklist and not a paragraph.
 >
-> **Still recommended, still needing issues first:** `CONTRIBUTING.md` and `SECURITY.md` are the
-> other two files GitHub surfaces in its own UI, and this repository has neither.
+> **Both follow-ons now exist too.** `SECURITY.md` ([#75]) and `CONTRIBUTING.md` ([#76]) were the
+> other two files GitHub surfaces in its own UI, and they were flagged here in the same breath as the
+> licence — untracked, and therefore still missing when `0.9.0` shipped. They landed the way the
+> licence did: an issue first. The security one mattered most, because four public packages with no
+> stated private channel means a finder's reasonable default is a public issue, which discloses the
+> flaw to every consumer before a fix exists.
+>
+> A `CODE_OF_CONDUCT.md` is the remaining file of that family. It has no issue, which by the argument
+> above means it will not appear on its own.
 
 ## See also
 
