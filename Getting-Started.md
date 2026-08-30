@@ -29,7 +29,8 @@ dotnet add package DatabentoDotNet.Live
 stream — the codec comes with it. Add `DatabentoDotNet.Dbn` explicitly only if you never stream and
 just read files. `DatabentoDotNet.Historical` and `DatabentoDotNet.Reference` are the other two.
 
-**Pin the exact version.** `0.1.0-alpha` is pre-1.0 and the public API can still change:
+**Pin the exact version.** Everything before 1.0 — `0.1.0-alpha` today, `0.9.0` when the beta
+goes out ([#74]) — is pre-1.0, and the public API can still change:
 
 ```xml
 <PackageReference Include="DatabentoDotNet.Live" Version="[0.1.0-alpha]" />
@@ -184,3 +185,5 @@ entitlements is still refused on a dataset it has not licensed for *live*, with
 - [Timestamps and Prices](Timestamps-and-Prices) — read this before you compute anything from a record
 - [Symbol Resolution](Symbol-Resolution) — `instrument_id` back to a ticker
 - [Zero-Copy and Allocation](Zero-Copy-and-Allocation) — the guarantee, and the rules that hold it up
+
+[#74]: https://github.com/jerbersoft/databentodotnet/issues/74

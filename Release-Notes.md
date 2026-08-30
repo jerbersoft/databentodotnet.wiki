@@ -35,9 +35,25 @@ go until 1.0.**
 
 - **`0.x` — now.** The public API will change. Pin an exact version. Breaking changes are labelled
   `breaking-change` on their issue and tracked closely.
+- **`0.9.0` — the beta** ([#74]). Parity with `databento-rs` is met, so the *code* condition for 1.0
+  is satisfied; what is not yet known is whether the public surface is the right shape, because
+  nothing has built against this library in anger. 0.9.0 is what buys that evidence.
 - **`1.0` is reserved for full parity with `databento-rs`** — live, historical, and reference data
-  — not for "it works". That is milestone M5.
+  — not for "it works". Parity turned out to be the cheaper half. The expensive half is the
+  *promise*: 1.0 undertakes not to break a 3,801-member surface, which is why it waits on the beta
+  rather than on the code.
 - After 1.0, ordinary semver: breaking changes wait for a major.
+
+**Why `0.9.0` and not `0.9.0-beta`.** A `-beta` suffix makes it a prerelease, and NuGet hides
+prereleases from an ordinary `dotnet add package` unless the caller opts in. That friction lands on
+exactly the people whose feedback the release exists to collect. `0.x` already tells both SemVer
+tooling and human readers to expect change, so the suffix would buy a signal that is already there
+and charge for it in adoption.
+
+**The public API baseline moves at 1.0, not before.** `PublicAPI.Shipped.txt` should list a surface
+we have undertaken not to break; `PublicAPI.Unshipped.txt` holds everything else. The dividing line
+is not *published* — `0.1.0-alpha` is on nuget.org and `0.9.0` will be — but *promised*. Freezing the
+surface in a file named *Shipped* during the beta would assert the opposite of what the beta is for.
 
 The version is set in
 [`Directory.Build.props`](https://github.com/jerbersoft/databentodotnet/blob/master/Directory.Build.props)
@@ -184,14 +200,22 @@ a single evening. Settled: **this wiki is the documentation, and the API referen
 comments `dotnet pack` ships inside each package** — where they reach IntelliSense at the call site,
 with nothing to host and nothing that can drift.
 
+Also landed: the `LICENSE` file ([#72]) — the repository asserted Apache-2.0 in four published
+packages while containing no copy of it, and GitHub's API reported `"license": null`. The text is now
+in the repository *and* inside every package, alongside the SPDX expression rather than instead of
+it.
+
 Still open:
 
+- [#74] — the `0.9.0` beta. Everything in the repository is at 0.9.0 and verified by packing; what
+  remains is the tag, the release, and reserving the `DatabentoDotNet` ID prefix on nuget.org.
 - [#65] — the live end-to-end latency benchmark. The harness is merged and tested against the mock
   gateway; the measurement itself needs an open market and has not been run.
-- [#72] — the missing `LICENSE` file.
-- [#68] — NuGet publish and `0.x` → `1.0.0`, last because it is the step that cannot be taken back.
+- [#68] — `0.x` → `1.0.0`, last because it is the step that cannot be taken back, and now gated on
+  what the beta finds rather than on any remaining code.
 
 [#40]: https://github.com/jerbersoft/databentodotnet/issues/40
+[#74]: https://github.com/jerbersoft/databentodotnet/issues/74
 [#44]: https://github.com/jerbersoft/databentodotnet/issues/44
 [#45]: https://github.com/jerbersoft/databentodotnet/issues/45
 [#46]: https://github.com/jerbersoft/databentodotnet/issues/46
