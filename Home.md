@@ -8,10 +8,13 @@ the Rust→.NET mapping — lives in the repository, versioned with the code it 
 holds the things that are true across versions: guides, explanations, troubleshooting, and the
 release narrative. See the [Wiki Style Guide](Wiki-Style-Guide) for where the line falls and why.
 
-> **Status: pre-1.0, published to NuGet at `0.1.0-alpha`.** All four packages, tagged
-> `v0.1.0-alpha.1`. Milestones 0–4 are complete — foundation, DBN codec, live streaming, the
-> historical client, and reference data. M5, polish and the 1.0 release, is in progress.
-> The API can still change; pin the exact version.
+> **Status: beta, published to NuGet at `0.9.0`.** All four packages, tagged `v0.9.0`
+> (2026-08-30). The library is code complete — foundation, DBN codec, live streaming, the historical
+> client and reference data, with full method-level parity against `databento-rs`.
+> **It is `0.9.0` rather than 1.0.0 on purpose:** 1.0 undertakes not to break a 3,801-member public
+> surface, and the beta is when that undertaking is still worth contesting. If something in the API
+> is awkward to call, [an issue](https://github.com/jerbersoft/databentodotnet/issues) now is much
+> cheaper than a major version later. Pin the exact version meanwhile.
 > [Release Notes](Release-Notes) tracks what has landed.
 
 ---

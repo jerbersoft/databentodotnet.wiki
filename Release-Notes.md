@@ -1,8 +1,8 @@
 # Release Notes
 
-**`0.1.0-alpha` is published.** Four packages on NuGet, the tag `v0.1.0-alpha.1`, and a
-pre-release GitHub Release against it. This page holds the versioning policy, where releases live,
-and the narrative for each one.
+**`0.9.0` is published — the beta.** Four packages on NuGet, tagged `v0.9.0`, and the first version
+meant to be built against. `0.1.0-alpha` before it was a pipeline test. This page holds the
+versioning policy, where releases live, and the narrative for each one.
 
 Last updated against `master`, 2026-08-30.
 
@@ -52,13 +52,90 @@ and charge for it in adoption.
 
 **The public API baseline moves at 1.0, not before.** `PublicAPI.Shipped.txt` should list a surface
 we have undertaken not to break; `PublicAPI.Unshipped.txt` holds everything else. The dividing line
-is not *published* — `0.1.0-alpha` is on nuget.org and `0.9.0` will be — but *promised*. Freezing the
+is not *published* — both `0.1.0-alpha` and `0.9.0` are on nuget.org — but *promised*. Freezing the
 surface in a file named *Shipped* during the beta would assert the opposite of what the beta is for.
 
 The version is set in
 [`Directory.Build.props`](https://github.com/jerbersoft/databentodotnet/blob/master/Directory.Build.props)
 and all packages ship together at the same version. A consumer taking `.Live` and `.Dbn` at
 different versions is not a configuration anyone tests.
+
+---
+
+## 0.9.0 — 30 August 2026
+
+**The beta.** All four packages, tagged `v0.9.0`, published by the `release: published` trigger
+(run 33303094547). This is the first version meant to be built against.
+
+```sh
+dotnet add package DatabentoDotNet.Live
+```
+
+### What is in it
+
+Everything. The library is code complete against `databento-rs`: all nineteen historical endpoints,
+the live client, all four reference endpoints, and the DBN codec underneath them. 1,868 tests, zero
+warnings, a public API locked by an analyzer, and Native AOT verified by publishing and *running* a
+native binary. The two constructs that do not port one-to-one are recorded decisions rather than
+gaps — `next_record` cannot be `async` around a `ref struct`, so it is the
+`FillBufferAsync`/`TryNextRecord` pair, and there is deliberately no record encoder.
+
+### Why it is not 1.0
+
+Parity was the condition 1.0 was reserved for, and parity is met. It turned out to be the cheaper
+half. The expensive half is the *promise*: 1.0 undertakes not to break a 3,801-member public
+surface, and until this release nothing had built against the library in anger, so there was no
+evidence the surface was the right shape. **0.9.0 is what buys that evidence.** If something in the
+API is awkward to call, an issue now costs far less than a major version later.
+
+`0.9.0` and not `0.9.0-beta`, deliberately — see [Versioning policy](#versioning-policy) above.
+
+### Packaging, fixed
+
+`0.1.0-alpha` shipped with no `projectUrl`, no `readme`, no `icon` and no `releaseNotes` — [#71]
+read all four of its nuspecs and found them absent, and NuGet had been logging `warn : Readme
+missing` on every push. All four are present now, and each package carries a `LICENSE` file as well
+([#72]), since Apache-2.0 §4(a) asks that recipients of a derivative work receive a copy and the
+`.nupkg` is the distribution.
+
+Each package has **its own** README rather than a copy of the repository's, whose relative links
+resolve on github.com and 404 on nuget.org. Their code samples were compiled against the real
+assemblies rather than proofread, which caught three wrong ones before they became permanent on a
+package page.
+
+### Verified, not assumed
+
+Against the *published* artefacts, downloaded back off the feed:
+
+- All four `.nupkg` carry the metadata above and the `LICENSE`/`README.md`/`icon.png` files.
+- All four install from a clean feed into a fresh project with `NUGET_PACKAGES` pointed at an empty
+  directory, compile, and **run**.
+- The resolved closure is exactly eight packages — the four of ours plus NodaTime,
+  `ZstdSharp.Port`, `Microsoft.Extensions.Logging.Abstractions`, and the
+  `DependencyInjection.Abstractions` that the last of those declares. No analyzer or build-only
+  package leaked.
+- All four PDBs come back from `symbols.nuget.org`.
+
+### The release pipeline learned two things
+
+Both defects in `publish.yml` were fixed before this release, and both earned themselves on it.
+
+The version is now read off the packed artefact — the log opens `Packed version: 0.9.0` where a
+hardcoded `0.1.0-alpha` used to sit, which at any other version would have operated on a version the
+run did not produce and still gone green.
+
+A run that would publish nothing now **fails**, via a pre-flight against the feed. `--skip-duplicate`
+reports success when a package already exists, and a skipped primary push skips its `.snupkg` too,
+so run 33280134279 was green having published nothing at all. `--skip-duplicate` stays, because it
+is what lets a *partial* failure be retried; the pre-flight is what tells the two apart.
+
+A third defect surfaced while fixing those. The final step, named "List packages on NuGet.org",
+POSTed to `/api/v2/package/{id}/{version}` with the API key — an endpoint that **relists** a version
+rather than listing anything. With its hardcoded version it would have quietly relisted an old
+prerelease on every future release. It is now a read-only check that the versions this run published
+actually reached the feed, and **that check took five minutes to go green** (09:04:23 → 09:09:25,
+`.Live` last). A single post-push assertion would have failed this release spuriously. Do not shorten
+the retry loop.
 
 ---
 
@@ -205,14 +282,18 @@ packages while containing no copy of it, and GitHub's API reported `"license": n
 in the repository *and* inside every package, alongside the SPDX expression rather than instead of
 it.
 
+The `0.9.0` beta shipped ([#74]) — see its section above.
+
 Still open:
 
-- [#74] — the `0.9.0` beta. Everything in the repository is at 0.9.0 and verified by packing; what
-  remains is the tag, the release, and reserving the `DatabentoDotNet` ID prefix on nuget.org.
+- [#74] stays open for the beta itself, which is a period rather than a commit. One task remains
+  that no commit can do: **reserving the `DatabentoDotNet` ID prefix** on nuget.org, a manual
+  request against the account. CLAUDE.md's naming rule exists because `Databento.*` is the vendor's
+  and unreserved; leaving our own unreserved repeats the hazard one name over.
 - [#65] — the live end-to-end latency benchmark. The harness is merged and tested against the mock
   gateway; the measurement itself needs an open market and has not been run.
-- [#68] — `0.x` → `1.0.0`, last because it is the step that cannot be taken back, and now gated on
-  what the beta finds rather than on any remaining code.
+- [#68] — `0.x` → `1.0.0`. Its mechanism and metadata are done and 0.9.0 proved both on a real
+  release; what is left is the promise, and the evidence for it can only come from the beta.
 
 [#40]: https://github.com/jerbersoft/databentodotnet/issues/40
 [#74]: https://github.com/jerbersoft/databentodotnet/issues/74
@@ -295,7 +376,16 @@ For whoever cuts the first one. Not automated yet.
 8. Install each package into a throwaway project from a clean feed and compile against it, with
    `NUGET_PACKAGES` pointed at an empty directory so nothing resolves from the local build. [#71]
    has the method.
-9. Update this page with the narrative and any upgrade notes.
+9. Update this page with the narrative and any upgrade notes — and every other page that names a
+   version. `Home`, `Getting-Started` and `FAQ` all state the current one, and they were still
+   saying `0.1.0-alpha` after `0.9.0` went out. Grep the wiki for the old version number rather than
+   editing the page you happen to be thinking about.
+10. Verify against the **published** artefacts, not the local pack: download each `.nupkg` back off
+    the feed and read its nuspec, install into a throwaway project with `NUGET_PACKAGES` pointed at
+    an empty directory, and fetch the PDBs with
+    `dotnet-symbol --server-path https://symbols.nuget.org/download/symbols/`. The default server is
+    Microsoft's and will report every PDB as Not Found, which looks exactly like a failed symbol
+    push.
 
 > **The licence half of this is fixed; the lesson it taught is not.** This page recommended a
 > `LICENSE` file before anything was published, `0.1.0-alpha` shipped without one anyway, and four

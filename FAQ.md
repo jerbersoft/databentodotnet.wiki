@@ -21,13 +21,14 @@ Framework.
 
 ### Is it on NuGet?
 
-Yes, at `0.1.0-alpha` — all four packages, tagged `v0.1.0-alpha.1`.
+Yes, at `0.9.0` — all four packages, tagged `v0.9.0`. `0.1.0-alpha` is also still on the feed;
+it was a pipeline test rather than something to build against.
 
 ```sh
 dotnet add package DatabentoDotNet.Dbn
 ```
 
-Alpha, so pin the exact version: the API can still change before 1.0. See
+A beta, so pin the exact version: the API can still change before 1.0. See
 [Getting Started](Getting-Started) to install, and [Release Notes](Release-Notes) for what is in it.
 
 ### What works today?
