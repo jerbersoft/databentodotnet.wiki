@@ -299,6 +299,7 @@ Still open:
 [#74]: https://github.com/jerbersoft/databentodotnet/issues/74
 [#75]: https://github.com/jerbersoft/databentodotnet/issues/75
 [#76]: https://github.com/jerbersoft/databentodotnet/issues/76
+[#77]: https://github.com/jerbersoft/databentodotnet/issues/77
 [#44]: https://github.com/jerbersoft/databentodotnet/issues/44
 [#45]: https://github.com/jerbersoft/databentodotnet/issues/45
 [#46]: https://github.com/jerbersoft/databentodotnet/issues/46
@@ -403,8 +404,13 @@ For whoever cuts the first one. Not automated yet.
 > stated private channel means a finder's reasonable default is a public issue, which discloses the
 > flaw to every consumer before a fix exists.
 >
-> A `CODE_OF_CONDUCT.md` is the remaining file of that family. It has no issue, which by the argument
-> above means it will not appear on its own.
+> `CODE_OF_CONDUCT.md` followed ([#77]) — Contributor Covenant 2.1, verbatim, because GitHub detects
+> that file by matching known text exactly as it does a licence. **The family is complete**: GitHub's
+> community profile now reports all four, where it reported one before `0.9.0`.
+>
+> The pattern is the point, and it repeated four times: each of these was written down as a
+> recommendation, none of them shipped, and every one of them landed within an hour of getting an
+> issue number. Recommendations do not stop releases. Issues do.
 
 ## See also
 
